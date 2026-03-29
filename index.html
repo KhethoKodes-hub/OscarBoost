@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OscarBoost Supplies | Quality Over the Top</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --blue-deep: #0c4a8c;
+            --blue-mid: #1e6bb8;
+            --blue-light: #60b3f0;
+            --blue-sky: #bae6fd;
+            --white: #ffffff;
+            --off-white: #f0f7ff;
+            --glass-bg: rgba(255,255,255,0.18);
+            --glass-border: rgba(255,255,255,0.45);
+            --shadow-blue: rgba(30,107,184,0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f0f7ff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* ===== GLASSMORPHISM ===== */
+        .glass {
+            background: rgba(255,255,255,0.22);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .glass-deep {
+            background: rgba(255,255,255,0.72);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .glass-card {
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.65);
+            box-shadow: 0 8px 32px rgba(30,107,184,0.10), 0 1.5px 0 rgba(255,255,255,0.7) inset;
+            transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255,255,255,0.80);
+            box-shadow: 0 28px 56px rgba(30,107,184,0.18), 0 2px 0 rgba(255,255,255,0.9) inset;
+            transform: translateY(-10px) scale(1.025);
+            border-color: rgba(96,179,240,0.55);
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-heading { font-family: 'Space Grotesk', sans-serif; }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(135deg, rgba(12,74,140,0.82) 0%, rgba(30,107,184,0.65) 40%, rgba(96,179,240,0.38) 100%),
+                url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1600&q=80&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Animated floating orbs on hero */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.35;
+            animation: floatOrb 8s ease-in-out infinite;
+        }
+        .orb-1 { width: 420px; height: 420px; background: #60b3f0; top: -100px; right: -80px; animation-delay: 0s; }
+        .orb-2 { width: 280px; height: 280px; background: #bae6fd; bottom: 60px; left: -60px; animation-delay: 3s; }
+        .orb-3 { width: 200px; height: 200px; background: #93c5fd; top: 40%; right: 20%; animation-delay: 5s; }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        /* ===== DECORATIVE SVG WAVE ===== */
+        .wave-divider { line-height: 0; }
+        .wave-divider svg { display: block; }
+
+        /* ===== NAV ===== */
+        .nav-link {
+            position: relative;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.88);
+            transition: color 0.2s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0;
+            width: 0; height: 2px;
+            background: #60b3f0;
+            border-radius: 2px;
+            transition: width 0.25s;
+        }
+        .nav-link:hover { color: #fff; }
+        .nav-link:hover::after { width: 100%; }
+
+        /* ===== GRADIENT TEXT ===== */
+        .text-gradient {
+            background: linear-gradient(135deg, #60b3f0 0%, #93c5fd 50%, #bae6fd 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gradient-dark {
+            background: linear-gradient(135deg, #0c4a8c 0%, #1e6bb8 60%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ===== SECTION BACKGROUNDS ===== */
+        .section-office-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .section-office-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(180deg, #f0f7ff 0%, rgba(240,247,255,0.92) 40%, rgba(186,230,253,0.40) 100%),
+                url('https://images.unsplash.com/photo-1497215842964-222b430dc094?w=1400&q=70&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            z-index: 0;
+        }
+
+        .section-school-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .section-school-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(180deg, rgba(240,247,255,0.95) 0%, rgba(186,230,253,0.50) 50%, rgba(240,247,255,0.95) 100%),
+                url('https://images.unsplash.com/photo-1588072432836-e10032774350?w=1400&q=70&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: 0;
+        }
+
+        .section-contact-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .section-contact-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(135deg, rgba(12,74,140,0.90) 0%, rgba(30,107,184,0.85) 50%, rgba(96,179,240,0.70) 100%),
+                url('./assets/workspace.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        /* ===== STATS BAR ===== */
+        .stat-item {
+            position: relative;
+        }
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0; top: 20%; height: 60%;
+            width: 1px;
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* ===== SERVICE CARDS ===== */
+        .service-icon-wrap {
+            width: 68px; height: 68px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #dbeafe, #bae6fd);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(30,107,184,0.15);
+        }
+        .glass-card:hover .service-icon-wrap {
+            background: linear-gradient(135deg, #1e6bb8, #60b3f0);
+            box-shadow: 0 8px 24px rgba(30,107,184,0.35);
+        }
+        .glass-card:hover .service-icon-wrap i {
+            color: white !important;
+        }
+
+        /* ===== FEATURE STRIPS ===== */
+        .feature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.60);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(96,179,240,0.4);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #0c4a8c;
+            transition: all 0.25s;
+        }
+        .feature-pill:hover {
+            background: rgba(255,255,255,0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30,107,184,0.12);
+        }
+
+        /* ===== WHY US CARDS ===== */
+        .why-card {
+            background: rgba(255,255,255,0.60);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.65);
+            border-radius: 24px;
+            padding: 2rem 1.75rem;
+            transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .why-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(96,179,240,0.0) 0%, rgba(30,107,184,0.07) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(30,107,184,0.16);
+            border-color: rgba(96,179,240,0.6);
+        }
+        .why-card:hover::before { opacity: 1; }
+
+        /* ===== CTA BUTTON ===== */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 2.2rem;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #1e6bb8 0%, #60b3f0 100%);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 24px rgba(30,107,184,0.38);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            text-decoration: none;
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 18px 40px rgba(30,107,184,0.45);
+            background: linear-gradient(135deg, #0c4a8c 0%, #1e6bb8 100%);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.85rem 2.2rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.18);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1.5px solid rgba(255,255,255,0.55);
+            backdrop-filter: blur(8px);
+            transition: all 0.28s ease;
+            text-decoration: none;
+        }
+        .btn-ghost:hover {
+            background: rgba(255,255,255,0.30);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(12,74,140,0.22);
+        }
+
+        /* ===== CONTACT FORM ===== */
+        .form-input {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            background: rgba(255,255,255,0.20);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255,255,255,0.40);
+            border-radius: 14px;
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.25s;
+            outline: none;
+        }
+        .form-input::placeholder { color: rgba(255,255,255,0.55); }
+        .form-input:focus {
+            border-color: rgba(186,230,253,0.8);
+            background: rgba(255,255,255,0.28);
+            box-shadow: 0 0 0 4px rgba(96,179,240,0.18);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.6; }
+            100% { transform: scale(1.6); opacity: 0; }
+        }
+
+        .anim-fadeup { animation: fadeUp 0.8s ease forwards; }
+        .anim-fadeup-d1 { animation: fadeUp 0.8s 0.15s ease both; }
+        .anim-fadeup-d2 { animation: fadeUp 0.8s 0.30s ease both; }
+        .anim-fadeup-d3 { animation: fadeUp 0.8s 0.45s ease both; }
+        .anim-fadeup-d4 { animation: fadeUp 0.8s 0.60s ease both; }
+
+        /* ===== SCROLL INDICATOR ===== */
+        .scroll-indicator {
+            width: 28px; height: 46px;
+            border: 2px solid rgba(255,255,255,0.6);
+            border-radius: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .scroll-indicator::after {
+            content: '';
+            position: absolute;
+            top: 6px; left: 50%; transform: translateX(-50%);
+            width: 4px; height: 8px;
+            background: white;
+            border-radius: 4px;
+            animation: scrollDot 1.8s ease infinite;
+        }
+        @keyframes scrollDot {
+            0%, 100% { top: 6px; opacity: 1; }
+            60% { top: 22px; opacity: 0.3; }
+        }
+
+        /* ===== SECTION TITLE STYLE ===== */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(30,107,184,0.10);
+            border: 1px solid rgba(30,107,184,0.20);
+            border-radius: 999px;
+            padding: 0.35rem 1.1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #1e6bb8;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        /* ===== PRODUCT SHOWCASE ===== */
+        .product-card {
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 60px rgba(30,107,184,0.22); }
+        .product-card img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s ease; }
+        .product-card:hover img { transform: scale(1.07); }
+
+        /* ===== TICKER MARQUEE ===== */
+        .marquee-wrapper { overflow: hidden; white-space: nowrap; }
+        .marquee-inner { display: inline-block; animation: marquee 22s linear infinite; }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ===== TESTIMONIAL ===== */
+        .testimonial-card {
+            background: rgba(255,255,255,0.62);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.7);
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.38s ease;
+        }
+        .testimonial-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(30,107,184,0.14); }
+
+        /* ===== FLOATING BACK TOP ===== */
+        #backTop {
+            position: fixed;
+            bottom: 1.75rem; right: 1.75rem;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e6bb8, #60b3f0);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 24px rgba(30,107,184,0.35);
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s;
+            border: none;
+        }
+        #backTop:hover { transform: translateY(-4px) scale(1.1); box-shadow: 0 14px 30px rgba(30,107,184,0.45); }
+
+        /* ===== DIVIDER LINE ANIMATED ===== */
+        .animated-rule {
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #60b3f0, #bae6fd, #1e6bb8);
+            background-size: 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0%; }
+            50% { background-position: 100%; }
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .hero-bg { background-attachment: scroll; }
+            .section-office-bg::before, .section-school-bg::before { background-attachment: scroll; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========================================
+     STICKY NAVIGATION
+     ======================================== -->
+<nav id="mainNav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="padding: 1.2rem 0;">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg" style="background: linear-gradient(135deg, #1e6bb8, #60b3f0);">
+                <i class="fas fa-pencil-ruler text-white text-lg"></i>
+            </div>
+            <div>
+                <span class="font-display font-bold text-xl text-white leading-none">OscarBoost</span>
+                <span class="block text-xs font-heading font-semibold text-sky-200 tracking-wider">SUPPLIES</span>
+            </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-8">
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+
+        <!-- CTA + Phone -->
+        <div class="flex items-center gap-3">
+            <a href="tel:0849875846" class="hidden sm:flex items-center gap-2 text-sm font-heading font-semibold text-white/90 hover:text-white transition-colors">
+                <i class="fas fa-phone text-sky-300 text-xs"></i> 084 987 5846
+            </a>
+            <a href="contact.html" class="btn-primary py-2.5 px-5 text-sm">
+                <i class="fas fa-calendar-check text-xs"></i> Consult
+            </a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('mainNav');
+        if (window.scrollY > 60) {
+            nav.style.background = 'rgba(12,74,140,0.92)';
+            nav.style.backdropFilter = 'blur(20px)';
+            nav.style.padding = '0.75rem 0';
+            nav.style.boxShadow = '0 4px 30px rgba(12,74,140,0.25)';
+        } else {
+            nav.style.background = 'transparent';
+            nav.style.backdropFilter = 'none';
+            nav.style.padding = '1.2rem 0';
+            nav.style.boxShadow = 'none';
+        }
+    });
+</script>
+
+
+<!-- ========================================
+     HERO SECTION
+     ======================================== -->
+<section class="hero-section">
+    <div class="hero-bg"></div>
+    <!-- Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Decorative grid lines -->
+    <div class="absolute inset-0 opacity-5" style="background-image: linear-gradient(rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-32 w-full">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- LEFT TEXT -->
+            <div>
+                <!-- Badge -->
+                <div class="anim-fadeup inline-flex items-center gap-2 mb-6 glass rounded-full px-4 py-2">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+                    </span>
+                    <span class="text-xs font-heading font-bold text-white/90 tracking-widest uppercase">Proudly South African · Est. 2020</span>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="anim-fadeup-d1 font-display leading-none text-white mb-6" style="font-size: clamp(2.8rem, 6vw, 5rem); line-height: 1.06;">
+                    Where Quality<br>
+                    is <span class="text-gradient">Over</span><br>
+                    <span class="text-gradient">the Top</span>
+                </h1>
+
+                <p class="anim-fadeup-d2 text-sky-100 text-lg leading-relaxed mb-8 max-w-lg" style="font-weight: 300;">
+                    OscarBoost Supplies provides premium office and school materials — serving businesses, institutions, and individuals across South Africa with reliability, speed, and heart.
+                </p>
+
+                <!-- Feature pills -->
+                <div class="anim-fadeup-d3 flex flex-wrap gap-2 mb-10">
+                    <span class="feature-pill"><i class="fas fa-check-circle text-sky-500"></i> Office Supplies</span>
+                    <span class="feature-pill"><i class="fas fa-check-circle text-sky-500"></i> School Stationery</span>
+                    <span class="feature-pill"><i class="fas fa-check-circle text-sky-500"></i> Bulk Orders</span>
+                    <span class="feature-pill"><i class="fas fa-check-circle text-sky-500"></i> Nationwide Delivery</span>
+                </div>
+
+                <!-- CTAs -->
+                <div class="anim-fadeup-d4 flex flex-wrap gap-4 items-center">
+                    <a href="contact.html" class="btn-primary">
+                        <i class="fas fa-headset"></i> Schedule Consultation
+                    </a>
+                    <a href="services.html" class="btn-ghost">
+                        <i class="fas fa-box-open"></i> Explore Services
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: Floating stats card -->
+            <div class="hidden lg:flex justify-center items-center">
+                <div class="relative">
+                    <!-- Large glowing card -->
+                    <div class="glass rounded-3xl p-8 shadow-2xl w-80" style="box-shadow: 0 32px 80px rgba(12,74,140,0.45);">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 mx-auto rounded-2xl flex items-center justify-center mb-4" style="background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0.1));">
+                                <i class="fas fa-star text-4xl text-yellow-300"></i>
+                            </div>
+                            <p class="font-display text-white text-2xl font-bold">Trusted Excellence</p>
+                            <p class="text-sky-200 text-sm mt-1">Serving all of South Africa</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-3 rounded-xl" style="background: rgba(255,255,255,0.12);">
+                                <i class="fas fa-boxes text-sky-300 text-xl w-6"></i>
+                                <div>
+                                    <p class="text-white text-sm font-semibold">Office & School Supplies</p>
+                                    <p class="text-sky-300 text-xs">Thousands of products available</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl" style="background: rgba(255,255,255,0.12);">
+                                <i class="fas fa-truck-fast text-sky-300 text-xl w-6"></i>
+                                <div>
+                                    <p class="text-white text-sm font-semibold">Fast Nationwide Delivery</p>
+                                    <p class="text-sky-300 text-xs">Reliable, tracked shipments</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl" style="background: rgba(255,255,255,0.12);">
+                                <i class="fas fa-medal text-sky-300 text-xl w-6"></i>
+                                <div>
+                                    <p class="text-white text-sm font-semibold">Premium Quality Guaranteed</p>
+                                    <p class="text-sky-300 text-xs">B-BBEE contributor · Pty Ltd</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating mini badge -->
+                    <div class="absolute -top-5 -right-5 glass rounded-2xl px-4 py-2.5 shadow-lg" style="box-shadow: 0 8px 32px rgba(12,74,140,0.4);">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-flag-checkered text-yellow-300"></i>
+                            <span class="text-white text-xs font-heading font-bold">🇿🇦 SA Owned</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-70">
+            <div class="scroll-indicator"></div>
+            <span class="text-white text-xs font-heading tracking-widest uppercase">Scroll</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================
+     MARQUEE STRIP
+     ======================================== -->
+<div class="py-5" style="background: linear-gradient(135deg, #0c4a8c, #1e6bb8);">
+    <div class="marquee-wrapper">
+        <div class="marquee-inner">
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Office Supplies</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ School Stationery</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Bulk Fulfillment</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Custom Sourcing</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Scheduled Delivery</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Product Consultation</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Office Supplies</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ School Stationery</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Bulk Fulfillment</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Custom Sourcing</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Scheduled Delivery</span>
+            <span class="text-sky-100 font-heading text-sm font-semibold tracking-widest uppercase mx-8">✦ Product Consultation</span>
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================
+     SERVICES SECTION
+     ======================================== -->
+<section id="services" class="section-office-bg py-28">
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Heading -->
+        <div class="text-center mb-16">
+            <div class="section-label mb-4"><i class="fas fa-layer-group text-blue-500"></i> What We Offer</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-slate-800 mb-4">Our <span class="text-gradient-dark">Premium</span> Services</h2>
+            <p class="text-slate-600 text-lg max-w-xl mx-auto">Every service crafted with precision — built to power schools, offices, and businesses across the nation.</p>
+            <div class="animated-rule w-28 mx-auto mt-6"></div>
+        </div>
+
+        <!-- Cards -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Bulk Order -->
+            <div class="glass-card rounded-3xl p-7 text-center">
+                <div class="service-icon-wrap mx-auto mb-5">
+                    <i class="fas fa-boxes text-2xl text-blue-700"></i>
+                </div>
+                <h4 class="font-heading font-bold text-xl text-slate-800 mb-2">Bulk Order Fulfillment</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">Large-scale orders handled with precision — stock availability, logistics & end-to-end management for your institution.</p>
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                    <span class="text-xs font-heading font-semibold text-blue-600 tracking-wide">Schools · Corporates · Government</span>
+                </div>
+            </div>
+
+            <!-- Custom Sourcing -->
+            <div class="glass-card rounded-3xl p-7 text-center">
+                <div class="service-icon-wrap mx-auto mb-5">
+                    <i class="fas fa-magnifying-glass-chart text-2xl text-blue-700"></i>
+                </div>
+                <h4 class="font-heading font-bold text-xl text-slate-800 mb-2">Custom Sourcing</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">Tailored procurement solutions for rare and specialty products — supply chain flexibility for truly unique needs.</p>
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                    <span class="text-xs font-heading font-semibold text-blue-600 tracking-wide">Specialized · Rare Items · Procurement</span>
+                </div>
+            </div>
+
+            <!-- Scheduled Deliveries -->
+            <div class="glass-card rounded-3xl p-7 text-center">
+                <div class="service-icon-wrap mx-auto mb-5">
+                    <i class="fas fa-calendar-week text-2xl text-blue-700"></i>
+                </div>
+                <h4 class="font-heading font-bold text-xl text-slate-800 mb-2">Scheduled Deliveries</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">Predictable, recurring delivery plans that keep your office or classroom stocked and your operations seamless.</p>
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                    <span class="text-xs font-heading font-semibold text-blue-600 tracking-wide">Weekly · Monthly · Custom Plans</span>
+                </div>
+            </div>
+
+            <!-- Consultation -->
+            <div class="glass-card rounded-3xl p-7 text-center">
+                <div class="service-icon-wrap mx-auto mb-5">
+                    <i class="fas fa-comments text-2xl text-blue-700"></i>
+                </div>
+                <h4 class="font-heading font-bold text-xl text-slate-800 mb-2">Product Consultation</h4>
+                <p class="text-slate-600 text-sm leading-relaxed">Expert guidance on product selection, industry insights & best-fit supply solutions tailored to your goals.</p>
+                <div class="mt-5 pt-5 border-t border-slate-100">
+                    <span class="text-xs font-heading font-semibold text-blue-600 tracking-wide">Free Advice · Expert Team</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================
+     PRODUCT CATEGORIES (SCHOOL + OFFICE)
+     ======================================== -->
+<section id="products" class="section-school-bg py-28">
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-16">
+            <div class="section-label mb-4"><i class="fas fa-bookmark text-blue-500"></i> Product Categories</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-slate-800 mb-4">School & <span class="text-gradient-dark">Office</span> Essentials</h2>
+            <p class="text-slate-600 text-lg max-w-xl mx-auto">Everything students need to learn and professionals need to excel — all in one place.</p>
+            <div class="animated-rule w-28 mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-10 items-center mb-16">
+            <!-- School side -->
+            <div class="glass-deep rounded-3xl overflow-hidden shadow-2xl">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80&auto=format&fit=crop" alt="School supplies" class="w-full h-full object-cover" style="transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'">
+                    <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(12,74,140,0.65) 0%, transparent 60%);"></div>
+                    <div class="absolute bottom-4 left-5">
+                        <span class="glass rounded-full px-3 py-1 text-white text-xs font-heading font-bold uppercase tracking-wider">School Supplies</span>
+                    </div>
+                </div>
+                <div class="p-7">
+                    <h3 class="font-display text-2xl font-bold text-slate-800 mb-3">Empowering Every Learner</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">From notebooks to pencil sets, backpacks to calculators — we supply everything schools and learners need to thrive in the classroom.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="feature-pill text-xs"><i class="fas fa-pencil text-sky-500"></i> Stationery</span>
+                        <span class="feature-pill text-xs"><i class="fas fa-book text-sky-500"></i> Notebooks</span>
+                        <span class="feature-pill text-xs"><i class="fas fa-ruler text-sky-500"></i> Art Supplies</span>
+                        <span class="feature-pill text-xs"><i class="fas fa-calculator text-sky-500"></i> Calculators</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Office side -->
+            <div class="glass-deep rounded-3xl overflow-hidden shadow-2xl">
+                <div class="relative h-56 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80&auto=format&fit=crop" alt="Office supplies" class="w-full h-full object-cover" style="transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'">
+                    <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(12,74,140,0.65) 0%, transparent 60%);"></div>
+                    <div class="absolute bottom-4 left-5">
+                        <span class="glass rounded-full px-3 py-1 text-white text-xs font-heading font-bold uppercase tracking-wider">Office Materials</span>
+                    </div>
+                </div>
+                <div class="p-7">
+                    <h3 class="font-display text-2xl font-bold text-slate-800 mb-3">Equipping Every Workspace</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-5">Printers, paper, filing solutions, desk accessories and more — we keep your office running at peak efficiency with top-quality supplies.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="feature-pill text-xs"><i class="fas fa-print text-sky-500"></i> Printing</span>
+                        <span class="feature-pill text-xs"><i class="fas fa-folder text-sky-500"></i> Filing</span>
+                        <span class="feature-pill text-xs"><i class="fas fa-desktop text-sky-500"></i> Accessories</span>
+                        <span class="feature-pill text-xs"><i class="fas fa-paperclip text-sky-500"></i> Stationery</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 small product showcase cards -->
+        <div class="grid sm:grid-cols-3 gap-6">
+            <div class="product-card glass-deep shadow-xl">
+                <img src="https://images.unsplash.com/photo-1568205612837-017257d2310a?w=600&q=70&auto=format&fit=crop" alt="Notebooks">
+                <div class="p-5">
+                    <h5 class="font-heading font-bold text-slate-800">Notebooks & Journals</h5>
+                    <p class="text-slate-500 text-sm mt-1">Premium quality, bulk available</p>
+                </div>
+            </div>
+            <div class="product-card glass-deep shadow-xl">
+                <img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?w=600&q=70&auto=format&fit=crop" alt="Office desk">
+                <div class="p-5">
+                    <h5 class="font-heading font-bold text-slate-800">Desk Essentials</h5>
+                    <p class="text-slate-500 text-sm mt-1">Everything for a productive workspace</p>
+                </div>
+            </div>
+            <div class="product-card glass-deep shadow-xl">
+                <img src="assets/art.png" alt="Art supplies">
+                <div class="p-5">
+                    <h5 class="font-heading font-bold text-slate-800">Art & Craft Supplies</h5>
+                    <p class="text-slate-500 text-sm mt-1">Colours, tools & creative essentials</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================
+     WHY CHOOSE US
+     ======================================== -->
+<section id="why" class="py-28" style="background: linear-gradient(180deg, #f0f7ff 0%, #dbeafe 100%);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-16">
+            <div class="section-label mb-4"><i class="fas fa-trophy text-blue-500"></i> The OscarBoost Edge</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-slate-800 mb-4">Why <span class="text-gradient-dark">Choose Us?</span></h2>
+            <p class="text-slate-600 text-lg max-w-xl mx-auto">We don't just deliver supplies — we deliver confidence, reliability, and a partnership that lasts.</p>
+            <div class="animated-rule w-28 mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="why-card">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-md" style="background: linear-gradient(135deg, #dbeafe, #bae6fd);">
+                    <i class="fas fa-layer-group text-2xl text-blue-700"></i>
+                </div>
+                <h5 class="font-heading font-bold text-xl text-slate-800 mb-2">Wide Selection</h5>
+                <p class="text-slate-600 text-sm leading-relaxed">Thousands of quality products across office and school categories — curated for performance.</p>
+                <div class="mt-4 flex items-center gap-1.5 text-blue-600 text-sm font-semibold">
+                    <i class="fas fa-arrow-right text-xs"></i> Browse catalogue
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-md" style="background: linear-gradient(135deg, #dbeafe, #bae6fd);">
+                    <i class="fas fa-tags text-2xl text-blue-700"></i>
+                </div>
+                <h5 class="font-heading font-bold text-xl text-slate-800 mb-2">Competitive Pricing</h5>
+                <p class="text-slate-600 text-sm leading-relaxed">Market-aligned rates with added value, volume discounts & fully transparent cost structures.</p>
+                <div class="mt-4 flex items-center gap-1.5 text-blue-600 text-sm font-semibold">
+                    <i class="fas fa-arrow-right text-xs"></i> Get a quote
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-md" style="background: linear-gradient(135deg, #dbeafe, #bae6fd);">
+                    <i class="fas fa-rocket text-2xl text-blue-700"></i>
+                </div>
+                <h5 class="font-heading font-bold text-xl text-slate-800 mb-2">Fast & Reliable Delivery</h5>
+                <p class="text-slate-600 text-sm leading-relaxed">Nationwide logistics network ensuring speed, tracking & safe arrival for every single order.</p>
+                <div class="mt-4 flex items-center gap-1.5 text-blue-600 text-sm font-semibold">
+                    <i class="fas fa-arrow-right text-xs"></i> Track your order
+                </div>
+            </div>
+
+            <div class="why-card">
+                <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 shadow-md" style="background: linear-gradient(135deg, #dbeafe, #bae6fd);">
+                    <i class="fas fa-headset text-2xl text-blue-700"></i>
+                </div>
+                <h5 class="font-heading font-bold text-xl text-slate-800 mb-2">Exceptional Support</h5>
+                <p class="text-slate-600 text-sm leading-relaxed">Dedicated assistance, proactive updates & personal account management — always by your side.</p>
+                <div class="mt-4 flex items-center gap-1.5 text-blue-600 text-sm font-semibold">
+                    <i class="fas fa-arrow-right text-xs"></i> Contact support
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="mt-20">
+            <div class="text-center mb-10">
+                <div class="section-label mb-3"><i class="fas fa-quote-left text-blue-500"></i> Testimonials</div>
+                <h3 class="font-display text-3xl font-bold text-slate-800">Words from Our <span class="text-gradient-dark">Clients</span></h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="testimonial-card">
+                    <div class="flex gap-1 mb-3">
+                        <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed italic mb-4">"Our school now relies on OscarBoost for all stationery needs. Delivery is always on time and the quality is outstanding — the learners love it."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm" style="background: linear-gradient(135deg, #1e6bb8, #60b3f0);">NM</div>
+                        <div>
+                            <p class="font-heading font-semibold text-slate-800 text-sm">Nomsa M.</p>
+                            <p class="text-slate-500 text-xs">School Principal, Limpopo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="flex gap-1 mb-3">
+                        <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed italic mb-4">"Bulk office orders handled flawlessly. Their team is proactive, responsive and always finds solutions. Genuinely one of the best suppliers we've worked with."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm" style="background: linear-gradient(135deg, #1e6bb8, #60b3f0);">TK</div>
+                        <div>
+                            <p class="font-heading font-semibold text-slate-800 text-sm">Thabo K.</p>
+                            <p class="text-slate-500 text-xs">Operations Manager, Johannesburg</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="flex gap-1 mb-3">
+                        <i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i><i class="fas fa-star text-yellow-400 text-sm"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed italic mb-4">"Custom sourcing for niche products was a challenge before OscarBoost. Now it's effortless. Quality over the top — their motto is truly lived."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm" style="background: linear-gradient(135deg, #1e6bb8, #60b3f0);">LV</div>
+                        <div>
+                            <p class="font-heading font-semibold text-slate-800 text-sm">Lerato V.</p>
+                            <p class="text-slate-500 text-xs">Procurement Director, Cape Town</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================
+     ABOUT US
+     ======================================== -->
+<section id="about" class="py-28 section-office-bg">
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <!-- Left: imagery -->
+            <div class="relative">
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="assets/workspace.png" alt="Team at work" class="w-full h-80 object-cover">
+                </div>
+                <!-- Floating stat cards -->
+                <div class="absolute -bottom-6 -right-4 glass-deep rounded-2xl p-4 shadow-xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #1e6bb8, #60b3f0);">
+                            <i class="fas fa-users text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl text-slate-800">500+</p>
+                            <p class="text-slate-500 text-xs">Happy Clients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-6 -left-4 glass-deep rounded-2xl p-4 shadow-xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #1e6bb8, #60b3f0);">
+                            <i class="fas fa-boxes text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl text-slate-800">5K+</p>
+                            <p class="text-slate-500 text-xs">Products Supplied</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: text -->
+            <div>
+                <div class="section-label mb-4"><i class="fas fa-flag-checkered text-blue-500"></i> Our Story</div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-slate-800 mb-6">Built on Dedication, <span class="text-gradient-dark">Driven by Excellence</span></h2>
+                <p class="text-slate-700 text-lg leading-relaxed mb-5">OscarBoost Supplies Pty Ltd is a proudly South African company dedicated to providing top quality office and school products alongside outstanding service. Since 2020, our mission has been simple: make quality accessible and delivery effortless.</p>
+                <p class="text-slate-600 leading-relaxed mb-7">With a focus on reliability and customer satisfaction, our team works tirelessly to meet the unique needs of businesses, schools, and individuals across South Africa — from Postmasburg to Johannesburg and beyond.</p>
+
+                <blockquote class="glass-card rounded-2xl px-6 py-4 border-l-4 border-sky-400 mb-7">
+                    <p class="italic text-slate-700 font-medium"><i class="fas fa-quote-left text-sky-400 mr-2"></i>Contact us to schedule a consultation and start your journey towards a beautiful life and success.</p>
+                </blockquote>
+
+                <div class="flex flex-wrap gap-3">
+                    <span class="feature-pill">🇿🇦 Proudly South African</span>
+                    <span class="feature-pill">⭐ B-BBEE Contributor</span>
+                    <span class="feature-pill">📦 Est. 2020</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================
+     CONTACT SECTION
+     ======================================== -->
+<section id="contact" class="section-contact-bg py-28">
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-14">
+            <div class="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-4" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);">
+                <i class="fas fa-envelope text-sky-300 text-sm"></i>
+                <span class="text-white text-xs font-heading font-bold uppercase tracking-widest">Get in Touch</span>
+            </div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Let's Work <span class="text-gradient">Together</span></h2>
+            <p class="text-sky-100 text-lg max-w-xl mx-auto" style="font-weight: 300;">Ready to stock your office or school? Reach out — our team responds within 24 hours.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+            <!-- Contact Info -->
+            <div class="space-y-5">
+                <!-- Phone -->
+                <a href="tel:0849875846" class="flex items-center gap-4 p-5 rounded-2xl group" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(14px); transition: all 0.28s ease;" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.14)'">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-phone-alt text-2xl text-sky-300"></i>
+                    </div>
+                    <div>
+                        <p class="text-sky-200 text-xs font-heading font-semibold uppercase tracking-widest mb-1">Call / WhatsApp</p>
+                        <p class="text-white text-xl font-heading font-bold">084 987 5846</p>
+                        <p class="text-white text-xl font-heading font-bold">074 449 0117</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-sky-300 ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:oscarboostsupplies@gmail.com" class="flex items-center gap-4 p-5 rounded-2xl group" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(14px); transition: all 0.28s ease;" onmouseover="this.style.background='rgba(255,255,255,0.22)'" onmouseout="this.style.background='rgba(255,255,255,0.14)'">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-envelope text-2xl text-sky-300"></i>
+                    </div>
+                    <div>
+                        <p class="text-sky-200 text-xs font-heading font-semibold uppercase tracking-widest mb-1">Email Address</p>
+                        <p class="text-white font-mono text-base">oscarboostsupplies@gmail.com</p>
+                    </div>
+                    <i class="fas fa-arrow-right text-sky-300 ml-auto opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                </a>
+
+                <!-- Address -->
+                <div class="flex items-center gap-4 p-5 rounded-2xl" style="background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(14px);">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style="background: rgba(255,255,255,0.2);">
+                        <i class="fas fa-map-marker-alt text-2xl text-sky-300"></i>
+                    </div>
+                    <div>
+                        <p class="text-sky-200 text-xs font-heading font-semibold uppercase tracking-widest mb-1">Physical Address</p>
+                        <p class="text-white font-semibold">5494 Haakbosdrai Street</p>
+                        <p class="text-sky-200 text-sm">Postmasburg, Northern Cape, 8420</p>
+                    </div>
+                </div>
+
+                <!-- Social / Hours -->
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="https://wa.me/27849875846" class="feature-pill" style="background: rgba(255,255,255,0.18); color: white; border-color: rgba(255,255,255,0.3);">
+                        <i class="fab fa-whatsapp text-green-400"></i> WhatsApp
+                    </a>
+                    <span class="feature-pill" style="background: rgba(255,255,255,0.18); color: white; border-color: rgba(255,255,255,0.3);">
+                        <i class="fas fa-clock text-sky-300"></i> Mon–Sat · 8am–6pm
+                    </span>
+                    <span class="feature-pill" style="background: rgba(255,255,255,0.18); color: white; border-color: rgba(255,255,255,0.3);">
+                        <i class="fas fa-bolt text-yellow-300"></i> 24h Response
+                    </span>
+                </div>
+            </div>
+
+            <!-- Consultation form -->
+            <div class="glass rounded-3xl p-8 shadow-2xl" style="box-shadow: 0 32px 80px rgba(12,74,140,0.40);">
+                <h3 class="font-display text-2xl font-bold text-white mb-6">Request a Consultation</h3>
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="Your Name" class="form-input">
+                        <input type="tel" placeholder="Phone Number" class="form-input">
+                    </div>
+                    <input type="email" placeholder="Email Address" class="form-input">
+                    <select class="form-input" style="background: rgba(255,255,255,0.18);">
+                        <option value="" style="color: #1e293b;">Service Type</option>
+                        <option style="color: #1e293b;">Bulk Order Fulfillment</option>
+                        <option style="color: #1e293b;">Custom Sourcing</option>
+                        <option style="color: #1e293b;">Scheduled Deliveries</option>
+                        <option style="color: #1e293b;">Product Consultation</option>
+                    </select>
+                    <select class="form-input" style="background: rgba(255,255,255,0.18);">
+                        <option value="" style="color: #1e293b;">I need supplies for...</option>
+                        <option style="color: #1e293b;">My School / Institution</option>
+                        <option style="color: #1e293b;">My Office / Business</option>
+                        <option style="color: #1e293b;">Personal Use</option>
+                        <option style="color: #1e293b;">Government / Municipality</option>
+                    </select>
+                    <textarea rows="3" placeholder="Tell us more about your needs..." class="form-input" style="resize: none;"></textarea>
+                    <a href="mailto:oscarboostsupplies@gmail.com?subject=Consultation Request" class="btn-primary w-full justify-center text-base py-3.5">
+                        <i class="fas fa-paper-plane"></i> Send Consultation Request
+                    </a>
+                    <p class="text-center text-sky-300 text-xs">Response within 24 hours · No obligation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================
+     FOOTER
+     ======================================== -->
+<footer style="background: #071d3a; color: rgba(255,255,255,0.75);">
+    <!-- Top bar -->
+    <div style="background: linear-gradient(135deg, #0c4a8c, #1e6bb8);" class="py-12">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+            <div class="grid md:grid-cols-3 gap-10 items-center">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background: rgba(255,255,255,0.15);">
+                            <i class="fas fa-pencil-ruler text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-xl text-white">OscarBoost Supplies</p>
+                            <p class="text-sky-300 text-xs font-heading tracking-widest">QUALITY OVER THE TOP</p>
+                        </div>
+                    </div>
+                    <p class="text-sky-200 text-sm leading-relaxed">Proudly South African · Serving offices and schools across the nation since 2020.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <p class="text-white font-heading font-bold mb-4 uppercase tracking-widest text-xs">Quick Links</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="#services" class="text-sky-200 text-sm hover:text-white transition-colors flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-400"></i> Services</a>
+                        <a href="#products" class="text-sky-200 text-sm hover:text-white transition-colors flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-400"></i> Products</a>
+                        <a href="#why" class="text-sky-200 text-sm hover:text-white transition-colors flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-400"></i> Why Us</a>
+                        <a href="#about" class="text-sky-200 text-sm hover:text-white transition-colors flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-400"></i> About</a>
+                        <a href="#contact" class="text-sky-200 text-sm hover:text-white transition-colors flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-400"></i> Contact</a>
+                    </div>
+                </div>
+
+                <!-- Contact snippet -->
+                <div>
+                    <p class="text-white font-heading font-bold mb-4 uppercase tracking-widest text-xs">Contact</p>
+                    <div class="space-y-2 text-sm text-sky-200">
+                        <p class="flex items-center gap-2"><i class="fas fa-phone-alt text-sky-400 text-xs"></i> 084 987 5846 · 074 449 0117</p>
+                        <p class="flex items-center gap-2"><i class="fas fa-envelope text-sky-400 text-xs"></i> oscarboostsupplies@gmail.com</p>
+                        <p class="flex items-center gap-2"><i class="fas fa-map-marker-alt text-sky-400 text-xs"></i> Postmasburg, Northern Cape, 8420</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="py-5 text-center text-xs" style="border-top: 1px solid rgba(255,255,255,0.08);">
+        <p class="text-slate-400">© 2025 OscarBoost Supplies Pty Ltd · South African Owned · Delivering Quality Over the Top</p>
+    </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+</body>
+</html>
